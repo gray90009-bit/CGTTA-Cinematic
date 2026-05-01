@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: #08080A;
+    --fg: #F5F1E8;
+    --flame: #FF4D14;
+    --amber: #FFB800;
+  }
+
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html {
+    background: var(--bg);
+    color: var(--fg);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ink-950 text-bone font-sans;
+    background-image:
+      radial-gradient(ellipse at top, rgba(255, 77, 20, 0.08), transparent 50%),
+      radial-gradient(ellipse at bottom right, rgba(255, 184, 0, 0.05), transparent 50%);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--flame);
+    color: var(--bg);
+  }
+}
+
+@layer components {
+  /* Grain noise overlay - subtle film texture */
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.04;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.9'/%3E%3C/svg%3E");
+  }
+
+  /* Animated gradient text */
+  .text-gradient-flame {
+    background: linear-gradient(120deg, #FF4D14 0%, #FFB800 50%, #FF4D14 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 6s linear infinite;
+  }
+
+  /* Glassmorphism card */
+  .glass {
+    background: rgba(26, 26, 31, 0.5);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  /* Magnetic button base */
+  .btn-magnetic {
+    @apply relative inline-flex items-center justify-center px-8 py-4 font-medium uppercase tracking-wider text-sm overflow-hidden transition-transform;
+    will-change: transform;
+  }
+
+  .btn-primary {
+    @apply btn-magnetic bg-flame-500 text-ink-950 hover:bg-flame-400;
+  }
+
+  .btn-ghost {
+    @apply btn-magnetic border border-bone/20 text-bone hover:border-bone/40;
+  }
+
+  /* Marquee for ticker */
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 40s linear infinite;
+  }
+
+  /* Custom cursor variant */
+  .custom-cursor-area {
+    cursor: none;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  /* Hide scrollbar but allow scroll */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
